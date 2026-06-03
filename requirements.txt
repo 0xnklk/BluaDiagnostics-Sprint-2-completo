@@ -1,0 +1,29 @@
+# BluaDiagnostics Sprint 2 — Dependências
+# Python 3.10+
+
+# LLM e orquestração
+google-generativeai>=0.8.0
+langchain>=0.3.0
+langchain-google-genai>=2.0.0
+langchain-community>=0.3.0
+langgraph>=0.2.0
+
+# RAG
+chromadb>=0.5.0
+sentence-transformers>=3.0.0
+
+# Interface
+gradio>=4.44.0
+
+# Observabilidade
+langsmith>=0.1.0
+
+# Utilitários
+python-dotenv>=1.0.0
+pydantic>=2.0.0
+tenacity>=8.2.0
+rich>=13.0.0
+
+# Testes
+pytest>=8.0.0
+pytest-asyncio>=0.23.0

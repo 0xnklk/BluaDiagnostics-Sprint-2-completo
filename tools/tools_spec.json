@@ -1,0 +1,142 @@
+{
+  "version": "2.0",
+  "sprint": 2,
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "consultar_historico_paciente",
+        "description": "Consulta o histórico clínico resumido do beneficiário, incluindo alergias, doenças pré-existentes, medicamentos em uso e atendimentos recentes.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "patient_id": {
+              "type": "string",
+              "description": "Identificador único do paciente no sistema Care Plus."
+            }
+          },
+          "required": ["patient_id"]
+        },
+        "mock_response": {
+          "patient_id": "CP205837",
+          "nome": "Maria Souza",
+          "idade": 34,
+          "alergias": ["Dipirona"],
+          "condicoes_preexistentes": ["Hipertensão arterial leve"],
+          "medicamentos_em_uso": ["Losartana 50mg"],
+          "ultimos_atendimentos": [
+            {
+              "data": "2026-03-15",
+              "especialidade": "Clínico Geral",
+              "medico": "Dr. João Mendes",
+              "resumo": "Pressão arterial controlada, renovação de receita Losartana."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "verificar_interacoes_medicamentosas",
+        "description": "Verifica possíveis interações medicamentosas e contraindicações com base na lista de medicamentos informada.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "medicamentos": {
+              "type": "array",
+              "description": "Lista de medicamentos a serem avaliados.",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": ["medicamentos"]
+        },
+        "mock_response": {
+          "interacoes_encontradas": [
+            {
+              "medicamento_1": "Ibuprofeno",
+              "medicamento_2": "Losartana",
+              "gravidade": "moderada",
+              "descricao": "Pode reduzir o efeito anti-hipertensivo e aumentar risco de lesão renal. Monitorar pressão arterial e função renal."
+            }
+          ],
+          "status": "alerta"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "agendar_teleconsulta",
+        "description": "Agenda uma teleconsulta para o beneficiário com base na especialidade e disponibilidade.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "patient_id": {
+              "type": "string",
+              "description": "Identificador único do paciente."
+            },
+            "especialidade": {
+              "type": "string",
+              "description": "Especialidade médica desejada."
+            },
+            "prioridade": {
+              "type": "string",
+              "enum": ["normal", "urgente"],
+              "description": "Nível de prioridade do agendamento."
+            },
+            "data_preferencial": {
+              "type": "string",
+              "description": "Data preferencial para a consulta no formato YYYY-MM-DD (opcional)."
+            }
+          },
+          "required": ["patient_id", "especialidade", "prioridade"]
+        },
+        "mock_response": {
+          "status": "confirmado",
+          "protocolo": "TEL20260522",
+          "medico": "Dra. Mariana Costa",
+          "especialidade": "Clínico Geral",
+          "data_agendada": "2026-05-22",
+          "horario": "14:30",
+          "link_teleconsulta": "https://blua.careplus.com.br/teleconsulta/TEL20260522"
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "buscar_base_conhecimento",
+        "description": "Realiza busca semântica na base de conhecimento clínico validada (RAG). Use para recuperar protocolos, orientações e informações clínicas relevantes ao sintoma relatado.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "Descrição do sintoma ou dúvida clínica para busca semântica."
+            },
+            "top_k": {
+              "type": "integer",
+              "description": "Número de documentos a recuperar (padrão: 3).",
+              "default": 3
+            }
+          },
+          "required": ["query"]
+        },
+        "mock_response": {
+          "documentos": [
+            {
+              "id": "doc_manchester_001",
+              "titulo": "Protocolo Manchester — Dor de Cabeça",
+              "fonte": "Protocolo de Triagem de Manchester (adaptado)",
+              "trecho": "Cefaleia intensa de início súbito, descrita como 'a pior dor de cabeça da vida', especialmente associada a rigidez de nuca, vômitos ou alteração do nível de consciência, deve ser considerada emergência neurológica.",
+              "score_relevancia": 0.91
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
